@@ -1,0 +1,252 @@
+{
+	"info": {
+		"_postman_id": "70af5c90-7ca5-4173-abbe-f0f9cd898ed5",
+		"name": "Bazar [Vladys]",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50630898",
+		"_collection_link": "https://vladys-z96-8597585.postman.co/workspace/vladyslav-zinkevych's-Workspace~95d772c6-c213-4391-86a9-9c6c5aad865a/collection/50630898-70af5c90-7ca5-4173-abbe-f0f9cd898ed5?action=share&source=collection_link&creator=50630898"
+	},
+	"item": [
+		{
+			"name": "Crear Producto - Monitor",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Monitor 24 pulgadas\",\n    \"marca\": \"Samsung\",\n    \"precio\": 200.0,   \n    \"cantidadDisponible\": 20.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/productos/crear",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"productos",
+						"crear"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Producto-Raton 1",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Ratón Gaming\",\n    \"marca\": \"Logitech\",\n    \"precio\": 50.0,\n    \"cantidadDisponible\": 3.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/productos/crear",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"productos",
+						"crear"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Productos-Ratón 2",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Ratón Gaming\",\n    \"marca\": \"Razer\",\n    \"costo\": 55.0,\n    \"cantidadDisponible\": 7.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/productos/crear",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"productos",
+						"crear"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Cliente - Pepe",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dni\": \"12345678A\",\n    \"nombre\": \"Pepe\",\n    \"apellido\": \"Argento\",\n    \"telefono\": 666777888\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/clientes/crear",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"clientes",
+						"crear"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test filtro Stockj",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/productos/faltaStock",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"productos",
+						"faltaStock"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Venta 1",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fechaVenta\": \"2026-02-20\",\n    \"listaProductos\": [\n        { \"codigoProducto\": 1 },  // El Monitor (ID 1)\n        { \"codigoProducto\": 2 }   // El Ratón (ID 2)\n    ],\n    \"unCliente\": {\n        \"idCliente\": 1            // Pepe (ID 1)\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/ventas/crear",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"ventas",
+						"crear"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Editar -Producto -Raton 2",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"codigoProducto\": 7,\n    \"nombre\": \"Ratón Gaming\",\n    \"marca\": \"Razer Viper\",\n    \"precio\": 99.0,\n    \"cantidadDisponible\": 7.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/productos/editar",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"productos",
+						"editar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Ver Ventas",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/ventas/productos/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"ventas",
+						"productos",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reporte Del Dia",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/ventas/2026-02-20",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"ventas",
+						"2026-02-20"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Mayor Venta",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
